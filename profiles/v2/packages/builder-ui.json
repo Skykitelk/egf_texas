@@ -1,0 +1,14 @@
+{
+  "__version__": "1.1.64",
+  "panelNavigation": {
+    "category": "native",
+    "view": "history"
+  },
+  "builderApi": {
+    "pendingBuildTasks": {
+      "version": 2,
+      "tasks": [],
+      "cancelled": []
+    }
+  }
+}

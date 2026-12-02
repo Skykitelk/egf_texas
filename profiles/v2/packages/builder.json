@@ -32,8 +32,8 @@
         "progress": 1,
         "state": "success",
         "stage": "build",
-        "message": "2026-6-13 23:46:31 build success in 19 s!",
-        "detailMessage": "Start encrypte scripts...\r",
+        "message": "2026-12-2 06:45:15 build success in 28 s!",
+        "detailMessage": "handle single json\r",
         "options": {
           "name": "egf_texas",
           "server": "",
@@ -92,9 +92,12 @@
           },
           "packages": {},
           "__version__": "1.3.9",
-          "logDest": "project://temp/builder/log/android6-13-2026 23-46.log"
+          "logDest": "project://temp/builder/log/android6-13-2026 23-46.log",
+          "__builderUiTaskNavigation": "mx5aajkb-mlje2wzhfja:8",
+          "taskId": "1781365571360",
+          "__builderUiTaskTime": 1796165087299
         },
-        "time": "6-13-2026 23:46:11",
+        "time": "12-2-2026 06:44:47",
         "dirty": false
       },
       "1786529568234": {
