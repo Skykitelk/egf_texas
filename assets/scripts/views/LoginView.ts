@@ -1,14 +1,14 @@
-import { BaseView } from "../components/BaseView";
+import { BaseView, ViewInitConfig, ViewShowConfig } from "../components/BaseView";
 
-export class LoginView extends BaseView {
+export class LoginView extends BaseView<"LoginView"> {
 
-    onInit(config: displayCtrl.IInitConfig<"LoginView", IViewInitDataMap>) {
+    onInit(config?: ViewInitConfig<"LoginView">) {
         super.onInit(config);
     }
 
-    onShow(config?: displayCtrl.IShowConfig<"LoginView", IViewInitDataMap, IViewShowDataMap>) {
+    onShow(config?: ViewShowConfig<"LoginView">) {
         super.onShow(config);
-        config.onShowData
+        config.onShowData.playerName;
     }
 
     onHide() {

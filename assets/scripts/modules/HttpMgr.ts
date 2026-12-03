@@ -33,7 +33,7 @@ interface IHttpMgrConfig {
     headers?: Record<string, string>;
     /** 默认超时时间，单位毫秒，默认 10000 */
     timeout?: number;
-}
+};
 
 interface IHttpRequestOptions {
     /** 接口基础地址，例如 `https://api.example.com` */
@@ -54,14 +54,14 @@ interface IHttpRequestOptions {
     useDefaultHeaders?: boolean;
     /** fetch 原生 credentials 配置 */
     credentials?: RequestCredentials;
-}
+};
 
 interface IHttpErrorLike {
     status: number;
     statusText: string;
     url: string;
     body: unknown;
-}
+};
 
 class HttpError extends Error implements IHttpErrorLike {
     status: number;
@@ -77,7 +77,7 @@ class HttpError extends Error implements IHttpErrorLike {
         this.url = url;
         this.body = body;
     }
-}
+};
 
 /**
  * HTTP管理器

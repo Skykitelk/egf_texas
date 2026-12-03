@@ -108,7 +108,7 @@ export let m: IModuleMap = null!;
 /**
  * 应用实例
  */
-export let app: egf.IApp<IModuleMap> = null!;
+let app: egf.IApp<IModuleMap> = null!;
 
 /**
  * 模块加载器

@@ -390,10 +390,14 @@ export const ViewConfigMap: Record<keyof IViewKeyMap, IViewItem> = {
 #### 2. 创建控制器类
 
 ```ts
-import { BaseView } from "../components/BaseView";
+import { BaseView, ViewShowConfig } from "../components/BaseView";
 
-export class LoginView extends BaseView {
-    // onInit 中 BaseView 已自动 _mountPrefabView，按需 override 业务逻辑
+export class LoginView extends BaseView<"LoginView"> {
+    // 重写方法必须写上参数类型，否则编辑器会当成 any。
+    // ViewShowConfig<"LoginView"> 会把 onShowData 收成 IViewShowDataMap["LoginView"]。
+    onShow(config?: ViewShowConfig<"LoginView">) {
+        config?.onShowData?.playerName;
+    }
 }
 ```
 

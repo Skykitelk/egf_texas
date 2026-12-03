@@ -1,3 +1,4 @@
+import { LobbyView } from "../../bundles/lobby/views/LobbyView";
 import { m } from "../modules/ModuleMgr";
 import { LoginView } from "./LoginView";
 
@@ -14,5 +15,6 @@ export function registerMainViews(): void {
         return;
     };
     uiMgr.regist(LoginView, 'LoginView');
+    uiMgr.regist(LobbyView, 'LobbyView');
     logMgr?.info("[View] 主包 View 已注册");
 };

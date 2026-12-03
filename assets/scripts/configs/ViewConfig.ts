@@ -1,5 +1,5 @@
-import { DpcMgr } from "@ailhc/dpctrl-c3d";
 import { LayerType } from "./LayerConfig";
+import { m } from "../modules/ModuleMgr";
 
 declare global {
     /**
@@ -30,20 +30,20 @@ declare global {
         LoginView: { playerName: string };
         LobbyView: { playerName: string };
     }
-};
-
-/**
- * 界面配置项
- */
-export interface IViewConfig {
-    /** 界面类型（与 IViewKeyMap 键一致） */
-    name: keyof IViewKeyMap;
-    /** 相对于 bundle 的 prefab 路径，不带扩展名 */
-    path: string;
-    /** prefab 所在 bundle */
-    bundle: string;
-    /** 挂载层级 */
-    layer: LayerType;
+    /**
+     * 界面配置项
+     * @interface IViewConfig
+     * @property {keyof IViewKeyMap} name - 界面类型（与 IViewKeyMap 键一致）
+     * @property {string} path - 相对于 bundle 的 prefab 路径，不带扩展名
+     * @property {string} bundle - prefab 所在 bundle
+     * @property {LayerType} layer - 挂载层级
+     */
+    interface IViewConfig {
+        name: keyof IViewKeyMap;
+        path: string;
+        bundle: string;
+        layer: LayerType;
+    }
 };
 
 /**
@@ -71,8 +71,11 @@ export const ViewConfigMap: Record<keyof IViewKeyMap, IViewConfig> = {
  * @returns 界面配置项
  */
 export function getViewConfig(key: keyof IViewKeyMap): IViewConfig {
+    if (!key || !(key in ViewConfigMap)) {
+        m.logMgr?.error(`[${key}] 未找到视图配置`);
+        return null;
+    };
     return ViewConfigMap[key];
 };
-
 
 export {};

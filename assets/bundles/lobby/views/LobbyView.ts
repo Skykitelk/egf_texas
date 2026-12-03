@@ -1,14 +1,13 @@
-import { BaseView } from "db://assets/scripts/components/BaseView";
+import { BaseView, ViewInitConfig, ViewShowConfig } from "db://assets/scripts/components/BaseView";
 
-export class LobbyView extends BaseView {
+export class LobbyView extends BaseView<"LobbyView"> {
 
-    onInit(config: displayCtrl.IInitConfig<"LobbyView", IViewInitDataMap>) {
+    onInit(config?: ViewInitConfig<"LobbyView">) {
         super.onInit(config);
     }
 
-    onShow(config: displayCtrl.IShowConfig<"LobbyView", IViewInitDataMap, IViewShowDataMap>) {
+    onShow(config?: ViewShowConfig<"LobbyView">) {
         super.onShow(config);
-        
     }
 
     onHide() {
