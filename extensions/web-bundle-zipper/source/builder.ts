@@ -33,7 +33,7 @@ export const configs = {
                 render: {
                     ui: 'ui-input',
                     attributes: {
-                        placeholder: '输入App名称',
+                        placeholder: 'AppFullName',
                     },
                 },
                 default: 'AppFullName',
@@ -44,7 +44,7 @@ export const configs = {
                 render: {
                     ui: 'ui-input',
                     attributes: {
-                        placeholder: '输入App简称',
+                        placeholder: 'ShortName',
                     },
                 },
                 default: 'ShortName',
@@ -55,7 +55,7 @@ export const configs = {
                 render: {
                     ui: 'ui-input',
                     attributes: {
-                        placeholder: '如 main,internal,resources（逗号分隔，按填写预装）',
+                        placeholder: 'main,internal',
                     },
                 },
                 default: 'main,internal',
@@ -66,7 +66,7 @@ export const configs = {
                 render: {
                     ui: 'ui-input',
                     attributes: {
-                        placeholder: '可选，资源加速地址',
+                        placeholder: 'https://cdn.example.com',
                     },
                 },
                 verifyRules: ['http'],
@@ -74,7 +74,7 @@ export const configs = {
         },
         verifyRuleMap: {
             require: {
-                message: 'can`t be empty',
+                message: 'i18n:web_bundle_zipper.empty_msg',
                 func(val: string) {
                     return !!(val && val.length);
                 },

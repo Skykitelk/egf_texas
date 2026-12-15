@@ -1,6 +1,7 @@
 module.exports={
     title:"web_bundle_zipper",
     md5Required_msg:"Bundle Zipper is enabled. Please enable MD5 Cache in the build panel",
+    empty_msg:"can not be empty",
     options:{
         ableExtension: "Enable Extension",
         appName:"App Name",

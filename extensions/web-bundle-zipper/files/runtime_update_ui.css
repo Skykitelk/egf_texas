@@ -129,7 +129,8 @@
     text-align: center;
 }
 
-#bz-update-retry {
+#bz-update-retry,
+#bz-init-retry {
     margin-top: 20px;
     min-height: 44px;
     min-width: 120px;
@@ -143,6 +144,14 @@
     cursor: pointer;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
+}
+
+#bz-init-bundles-loading.bz-init-failed .bz-init-status {
+    color: #ffb4b4;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    padding: 0 24px;
 }
 
 #bz-runtime-update-overlay.bz-update-failed .bz-update-status {

@@ -1,6 +1,7 @@
 module.exports={
     title:"web_bundle_zipper",
     md5Required_msg:"已启用 Bundle Zipper，请勾选构建面板的「MD5 Cache」选项",
+    empty_msg:"不能为空，请填写",
     options:{
         ableExtension: "启用插件",
         appName:"应用名称",

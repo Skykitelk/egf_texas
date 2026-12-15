@@ -138,6 +138,16 @@
         return maybeName;
     }
 
+    /**
+     * 判断一个请求是否属于"本项目某个 bundle 内的资源"。
+     *
+     * 已知边界（刻意不加 origin 白名单）：这里只看路径里有没有
+     * /assets/{在表里的包名}/，不校验域名。原因是 CDN 域名会换、部署前缀会换，
+     * 写死 origin 会导致换域名后缓存全线 miss。
+     * 代价是：若第三方资源恰好也叫 /assets/main/xxx，会被当作本项目资源去查缓存；
+     * 查不到会回源（正确），只有相对路径与包内文件完全同名时才会命中错误内容，
+     * 实际发生概率极低。
+     */
     function shouldInterceptAssetUrl(requestUrl, allBundles) {
         if (isBundleZipUrl(requestUrl)) {
             return false;
@@ -295,8 +305,22 @@
         }
     }
 
+    // schema 2 起新增 engineFp / initFp：引擎与 init 包可以单独判定，
+    // 只变玩法包时不再触发整页刷新。老快照缺这两个字段时按空串比较，
+    // 由 bootstrap 的 classifyUpdate 判成 full 走一次完整流程。
     function snapshotsEqual(a, b) {
         if (!a || !b) {
+            return false;
+        }
+        const schemaA = a.schema || 0;
+        const schemaB = b.schema || 0;
+        if (schemaA !== schemaB) {
+            return false;
+        }
+        if ((a.engineFp || '') !== (b.engineFp || '')) {
+            return false;
+        }
+        if ((a.initFp || '') !== (b.initFp || '')) {
             return false;
         }
         if (a.runtimeVersion !== b.runtimeVersion) {

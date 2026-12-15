@@ -1,0 +1,162 @@
+{
+  "package_version": 2,
+  "name": "web-upload",
+  "version": "1.0.0",
+  "title": "Web 上传",
+  "description": "把 web-mobile 构建目录按前版本 MD5 增量上传到 S3",
+  "author": "",
+  "editor": ">=3.8.0",
+  "main": "./dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "panels": {
+    "default": {
+      "title": "Web 上传",
+      "type": "dockable",
+      "main": "dist/panel/index.js",
+      "size": {
+        "min-width": 960,
+        "min-height": 640,
+        "width": 1120,
+        "height": 760
+      }
+    }
+  },
+  "contributions": {
+    "menu": [
+      {
+        "path": "项目工具",
+        "label": "Web 上传",
+        "message": "show-panel"
+      }
+    ],
+    "messages": {
+      "show-panel": {
+        "methods": [
+          "showPanel"
+        ]
+      },
+      "load-state": {
+        "methods": [
+          "loadState"
+        ]
+      },
+      "save-directories": {
+        "methods": [
+          "saveDirectories"
+        ]
+      },
+      "load-profile": {
+        "methods": [
+          "loadProfile"
+        ]
+      },
+      "create-profile": {
+        "methods": [
+          "createProfile"
+        ]
+      },
+      "replace-profile": {
+        "methods": [
+          "replaceProfile"
+        ]
+      },
+      "delete-profile": {
+        "methods": [
+          "deleteProfile"
+        ]
+      },
+      "use-profile": {
+        "methods": [
+          "useProfile"
+        ]
+      },
+      "import-config": {
+        "methods": [
+          "importConfig"
+        ]
+      },
+      "export-profile": {
+        "methods": [
+          "exportProfile"
+        ]
+      },
+      "choose-directory": {
+        "methods": [
+          "chooseDirectory"
+        ]
+      },
+      "preview-upload": {
+        "methods": [
+          "previewUpload"
+        ]
+      },
+      "start-upload": {
+        "methods": [
+          "startUpload"
+        ]
+      },
+      "preview-finished": {
+        "methods": [
+          "default.onPreviewFinished"
+        ]
+      },
+      "cancel-upload": {
+        "methods": [
+          "cancelUpload"
+        ]
+      },
+      "log": {
+        "methods": [
+          "default.onLog"
+        ]
+      },
+      "progress": {
+        "methods": [
+          "default.onProgress"
+        ]
+      },
+      "finished": {
+        "methods": [
+          "default.onFinished"
+        ]
+      },
+      "publish": {
+        "methods": [
+          "publish"
+        ]
+      },
+      "query-live": {
+        "methods": [
+          "queryLive"
+        ]
+      },
+      "publish-progress": {
+        "methods": [
+          "default.onPublishProgress"
+        ]
+      },
+      "publish-finished": {
+        "methods": [
+          "default.onPublishFinished"
+        ]
+      },
+      "is-uploading": {
+        "methods": [
+          "isUploading"
+        ]
+      }
+    }
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.940.0",
+    "@aws-sdk/lib-storage": "^3.940.0",
+    "@smithy/node-http-handler": "^4.4.0",
+    "@smithy/signature-v4": "^5.7.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "typescript": "^5.3.3"
+  }
+}

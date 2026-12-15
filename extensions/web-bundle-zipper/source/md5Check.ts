@@ -12,6 +12,8 @@ interface PkgOptions {
     appShortName: string;
     initBundles: string;
     cdnAddress?: string;
+    /** 保留 assets/{bundle}/ 散文件作为拦截失效时的兜底，默认开启 */
+    keepLooseFiles?: boolean;
 }
 
 export function getPkgOptions(options: IBuildTaskOption): PkgOptions | undefined {

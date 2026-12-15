@@ -1,0 +1,142 @@
+<div id="app">
+        <div id="workbench">
+            <header class="top">
+                <div>
+                    <p class="eyebrow">web-upload</p>
+                    <h1>上传到 S3</h1>
+                </div>
+                <p class="lede">处理时会在本地目录生成 version-info.json。前版本这份文件能读到就按 MD5 复制或上传，读不到就全部上传。</p>
+            </header>
+            <main class="layout">
+                <div class="side">
+                <section class="panel s3-panel">
+                    <div class="panel-head">
+                        <h2>S3 配置</h2>
+                        <button id="openLibrary" type="button">配置管理</button>
+                    </div>
+                    <label>选择配置
+                        <select id="profileSelect"></select>
+                    </label>
+                    <dl class="details">
+                        <div>
+                            <dt>Access Key ID</dt>
+                            <dd id="detailAccessKey"></dd>
+                        </div>
+                        <div>
+                            <dt>Secret Access Key</dt>
+                            <dd>
+                                <span class="secret-row">
+                                    <span id="detailSecret" class="secret-value"></span>
+                                    <button id="toggleSecret" type="button" hidden>显示</button>
+                                </span>
+                            </dd>
+                        </div>
+                        <div class="detail-split">
+                            <div>
+                                <dt>Region</dt>
+                                <dd id="detailRegion"></dd>
+                            </div>
+                            <div>
+                                <dt>Bucket</dt>
+                                <dd id="detailBucket"></dd>
+                            </div>
+                        </div>
+                        <div>
+                            <dt>Distribution ID</dt>
+                            <dd id="detailDistribution"></dd>
+                        </div>
+                    </dl>
+                    <p id="s3Note" class="note"></p>
+                </section>
+                <section class="panel dir-panel">
+                    <h2>目录设置</h2>
+                    <label>本地目录
+                        <span class="secret-row">
+                            <input id="localDir" autocomplete="off" spellcheck="false" />
+                            <button id="browse" type="button">选择</button>
+                        </span>
+                    </label>
+                    <label>前版本目录<input id="previousPrefix" autocomplete="off" spellcheck="false" placeholder="app2/h5/v36" /></label>
+                    <label>现版本目录<input id="currentPrefix" autocomplete="off" spellcheck="false" placeholder="app2/h5/v37" /></label>
+                    <p class="field-hint">当前线上</p>
+                    <div class="live-row">
+                        <input id="livePath" readonly placeholder="未查询" spellcheck="false" />
+                        <button id="queryLive" type="button" class="ghost">查询线上</button>
+                    </div>
+                    <p id="liveOnline" class="live-info live-online"></p>
+                    <p id="liveInfo" class="live-info">点「查询线上」读取 CloudFront 现在指向的目录</p>
+                    <div class="actions">
+                        <button id="preview" type="button">预检</button>
+                        <button id="start" type="button" class="primary" disabled>开始上传</button>
+                        <button id="stop" type="button" class="danger" disabled>暂停</button>
+                        <button id="publish" type="button" class="primary" disabled>发布</button>
+                        <button id="reset" type="button" class="ghost" disabled>重置</button>
+                    </div>
+                    <p id="dirNote" class="note"></p>
+                </section>
+                </div>
+                <section class="panel stage">
+                    <div class="stage-head">
+                        <h2>进度日志</h2>
+                        <p id="counts">等待开始</p>
+                    </div>
+                    <div class="stage-progress">
+                        <div class="bar" aria-valuemin="0" aria-valuemax="100">
+                            <div id="barFill" class="bar-fill"></div>
+                        </div>
+                        <p id="statusLine" class="status"></p>
+                    </div>
+                    <div class="log-shell">
+                        <div class="log-toolbar">
+                            <button id="clearLog" type="button">清空日志</button>
+                        </div>
+                        <div id="log" class="log" role="log" aria-live="polite"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <section id="libraryView" class="library" hidden>
+            <header class="library-head">
+                <button id="libraryBack" type="button">返回</button>
+                <div>
+                    <p class="eyebrow">配置</p>
+                    <h1>配置管理</h1>
+                </div>
+                <div class="head-actions">
+                    <button id="importConfig" type="button">导入</button>
+                    <button id="newProfile" type="button">新建</button>
+                </div>
+            </header>
+            <p id="libraryNote" class="note"></p>
+            <div id="profileList" class="profile-list"></div>
+        </section>
+        <section id="editorView" class="library" hidden>
+            <header class="library-head">
+                <button id="editorBack" type="button">返回</button>
+                <div>
+                    <p class="eyebrow">配置</p>
+                    <h1 id="editorTitle">编辑配置</h1>
+                </div>
+            </header>
+            <form id="editorForm" class="panel editor-form">
+                <label>配置名称<input id="editName" autocomplete="off" spellcheck="false" placeholder="例如：生产" /></label>
+                <label>Access Key ID<input id="editAccessKeyId" autocomplete="off" spellcheck="false" /></label>
+                <label>Secret Access Key
+                    <span class="secret-row">
+                        <input id="editSecret" type="password" autocomplete="off" spellcheck="false" />
+                        <button id="toggleEditSecret" type="button">显示</button>
+                    </span>
+                </label>
+                <div class="split">
+                    <label>Region<input id="editRegion" autocomplete="off" spellcheck="false" /></label>
+                    <label>Bucket<input id="editBucket" autocomplete="off" spellcheck="false" /></label>
+                </div>
+                <label>Distribution ID<input id="editDistribution" autocomplete="off" spellcheck="false" placeholder="CloudFront，仅保存" /></label>
+                <p id="editorNote" class="note"></p>
+                <div class="actions">
+                    <button id="editorSave" type="submit" class="primary">保存</button>
+                    <button id="editorCancel" type="button">取消</button>
+                </div>
+            </form>
+        </section>
+</div>

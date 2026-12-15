@@ -10,6 +10,6 @@
         "lib": ["dom", "es7"],
         "esModuleInterop": true
     },
-    "exclude": ["./dist"],
+    "exclude": ["./dist", "./source/**/*.test.ts"],
     "include": ["./source"]
   }
